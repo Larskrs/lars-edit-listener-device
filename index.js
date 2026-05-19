@@ -157,7 +157,6 @@ function handleCommand(raw) {
     case 'h': {
       const n = num(parts[1]);
       if (n == null || n < 0 || n > 23) { bad(`Invalid hours "${parts[1]}"`); break; }
-      const cur = ltcService.getTimecode();
       ltcService.setTimecode(n, 0, 0, 0);
       ok(`Hours → ${n}`);
       break;
